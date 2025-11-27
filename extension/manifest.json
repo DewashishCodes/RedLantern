@@ -1,51 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "AI Studio Token Optimizer",
-  "version": "1.0.0",
-  "description": "Offline Chinese Translator for Prompt Compression",
-
+  "name": "RedLantern",
+  "version": "3.0",
+  "description": "Optimizes prompts via Python Server",
   "permissions": [
-    "storage",
-    "scripting",
-    "activeTab"
+    "storage" 
   ],
-
   "host_permissions": [
-    "https://aistudio.google.com/*"
+    "https://aistudio.google.com/*",
+    "http://127.0.0.1:5000/*"
   ],
-
   "action": {
-    "default_popup": "popup/popup.html"
+    "default_popup": "popup.html"
   },
-
   "content_scripts": [
     {
       "matches": ["https://aistudio.google.com/*"],
-      "js": ["content/content.js"]
+      "js": ["content.js"],
+      "css": []
     }
   ],
-
-  "background": {
-    "service_worker": "./service_worker.js"
-    
-  },
-
   "web_accessible_resources": [
     {
-      "resources": [
-        "models/*",
-        "models/onnx/*",
-        "vendor/ort-wasm.wasm",
-        "vendor/ort-wasm-simd.wasm",
-        "vendor/*",
-        "translator/*",
-        "content/*"
-      ],
+      "resources": ["ui.js"],
       "matches": ["<all_urls>"]
     }
-  ],
-
-  "content_security_policy": {
-    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
-  }
+  ]
 }
